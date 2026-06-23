@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Thromboprophylaxie veineuse péri-opératoire — RFE GIHP 2024</title>
+<meta name="description" content="Aide-mémoire clinique interactif des Recommandations Formalisées d'Experts du GIHP 2024 sur la prévention de la maladie thromboembolique veineuse péri-opératoire." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #0d1a22;
+    --bg: #eef2f3;
+    --surface: #ffffff;
+    --surface-2: #f6f9fa;
+    --petrol: #0b4f6c;
+    --petrol-2: #15788f;
+    --muted: #5d6e76;
+    --line: #d6dee1;
+    --line-soft: #e6ecee;
+    /* GRADE : la teinte encode la direction, le remplissage encode la force */
+    --pour: #1f7a4d;       /* recommandé / proposé POUR */
+    --pour-bg: #e4f3ea;
+    --contre: #b23a2e;     /* recommandé / proposé CONTRE */
+    --contre-bg: #f8e7e4;
+    --avis: #6a4ca8;       /* avis d'experts */
+    --avis-bg: #efeaf8;
+    --amber: #8a5a00;
+    --amber-bg: #fbf0d9;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(13,26,34,.05), 0 8px 24px rgba(13,26,34,.06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+  body {
+    margin: 0;
+    font-family: "IBM Plex Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
+
+  /* ---------- Header ---------- */
+  header.top {
+    background: linear-gradient(160deg, #0b3a50 0%, var(--petrol) 70%);
+    color: #fff;
+    padding: 22px 20px 26px;
+    position: relative;
+    overflow: hidden;
+  }
+  header.top::after {
+    content: "";
+    position: absolute; right: -60px; top: -40px;
+    width: 220px; height: 220px; border-radius: 50%;
+    background: radial-gradient(circle at center, rgba(21,120,143,.55), transparent 65%);
+    pointer-events: none;
+  }
+  .wrap { max-width: 940px; margin: 0 auto; }
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase;
+    color: #9fd0db; margin: 0 0 8px;
+  }
+  header.top h1 {
+    font-size: clamp(20px, 5vw, 30px); line-height: 1.18; font-weight: 700;
+    margin: 0 0 10px; max-width: 30ch;
+  }
+  .org { font-size: 13.5px; color: #cfe6ec; margin: 0; }
+  .org strong { color: #fff; font-weight: 600; }
+  .ver { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: #8cbecb; margin-top: 8px; }
+
+  /* ---------- Disclaimer ---------- */
+  .disclaimer {
+    background: var(--amber-bg);
+    border-bottom: 1px solid #ecd9ab;
+    color: #5b3d05;
+    font-size: 13px;
+  }
+  .disclaimer .wrap { padding: 11px 20px; display: flex; gap: 12px; align-items: flex-start; }
+  .disclaimer svg { flex: none; margin-top: 1px; }
+  .disclaimer p { margin: 0; }
+  .disclaimer button {
+    margin-left: auto; flex: none; background: transparent; border: 1px solid #d9bd7e;
+    color: #5b3d05; border-radius: 8px; padding: 3px 9px; font-size: 12px; cursor: pointer;
+    font-family: inherit;
+  }
+  .disclaimer button:hover { background: #f3e3bf; }
+
+  /* ---------- Controls ---------- */
+  .controls { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line-soft); }
+  .controls .wrap { padding: 14px 20px 12px; }
+  .search {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 0 12px; box-shadow: var(--shadow);
+  }
+  .search input {
+    border: 0; outline: 0; padding: 12px 4px; font: inherit; flex: 1; background: transparent; color: var(--ink);
+  }
+  .search input::placeholder { color: #9aa8ae; }
+  .search .clear { background: transparent; border: 0; color: var(--muted); cursor: pointer; font-size: 18px; line-height: 1; padding: 4px; display: none; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 2px 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none; font: 500 13px "IBM Plex Sans", sans-serif;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    padding: 7px 13px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: all .15s;
+  }
+  .chip:hover { border-color: var(--petrol-2); }
+  .chip[aria-pressed="true"] { background: var(--petrol); border-color: var(--petrol); color: #fff; }
+
+  /* ---------- Evaluator ---------- */
+  main .wrap { padding: 18px 20px 60px; }
+  .evaluator {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); margin-bottom: 22px; overflow: hidden;
+  }
+  .evaluator > summary {
+    list-style: none; cursor: pointer; padding: 15px 18px; display: flex; align-items: center; gap: 11px;
+    font-weight: 600;
+  }
+  .evaluator > summary::-webkit-details-marker { display: none; }
+  .evaluator > summary .tag {
+    font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--petrol); background: var(--surface-2); border: 1px solid var(--line-soft);
+    padding: 3px 8px; border-radius: 6px;
+  }
+  .evaluator > summary .chev { margin-left: auto; color: var(--muted); transition: transform .2s; }
+  .evaluator[open] > summary .chev { transform: rotate(180deg); }
+  .eval-body { padding: 4px 18px 18px; border-top: 1px solid var(--line-soft); }
+  .eval-grid { display: grid; gap: 18px; grid-template-columns: 1fr; margin-top: 14px; }
+  @media (min-width: 720px) { .eval-grid { grid-template-columns: 1fr 1fr; } }
+  .eval-col h4 { margin: 0 0 9px; font-size: 13px; letter-spacing: .02em; }
+  .eval-col h4 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; vertical-align: middle; }
+  .dot.maj { background: var(--contre); }
+  .dot.min { background: var(--amber); }
+  label.fr { display: flex; gap: 9px; align-items: flex-start; font-size: 13.5px; padding: 6px 0; cursor: pointer; color: #33424a; }
+  label.fr input { margin-top: 3px; accent-color: var(--petrol); width: 16px; height: 16px; flex: none; }
+  .verdict {
+    margin-top: 16px; border-radius: 12px; padding: 14px 16px; font-size: 14px;
+    border: 1px solid var(--line-soft); background: var(--surface-2);
+  }
+  .verdict.alert { background: var(--contre-bg); border-color: #ecccc6; color: #6a241b; }
+  .verdict.calm { background: var(--pour-bg); border-color: #c3e3d1; color: #1b5638; }
+  .verdict strong { display: block; margin-bottom: 3px; }
+  .verdict .count { font-family: "IBM Plex Mono", monospace; }
+
+  /* ---------- Themes & cards ---------- */
+  .theme { margin-bottom: 30px; scroll-margin-top: 150px; }
+  .theme-head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 4px; padding-bottom: 9px; border-bottom: 2px solid var(--ink); }
+  .theme-head .n { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--petrol-2); font-weight: 600; }
+  .theme-head h2 { font-size: 19px; margin: 0; font-weight: 700; }
+  .theme-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 16px; }
+
+  .section { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 14px; overflow: hidden; }
+  .section-head { padding: 15px 17px 13px; }
+  .section-head h3 { font-size: 15.5px; margin: 0 0 5px; line-height: 1.3; }
+  .section-head .q { font-size: 12.5px; color: var(--muted); margin: 0; font-style: italic; }
+  .reco { display: flex; gap: 13px; padding: 13px 17px; border-top: 1px solid var(--line-soft); align-items: flex-start; }
+  .reco .text { font-size: 14px; color: #27343b; flex: 1; }
+  .badges { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; flex: none; width: 64px; }
+
+  .grade {
+    font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 13px;
+    padding: 4px 0; width: 100%; text-align: center; border-radius: 8px; border: 1.5px solid transparent;
+  }
+  /* hue = direction ; remplissage plein = force 1 (recommandation forte), teinté = force 2 (optionnel) */
+  .grade.g1plus  { background: var(--pour);   color: #fff; }
+  .grade.g2plus  { background: var(--pour-bg); color: var(--pour); border-color: #bfe2cd; }
+  .grade.g1minus { background: var(--contre); color: #fff; }
+  .grade.g2minus { background: var(--contre-bg); color: var(--contre); border-color: #ecccc6; }
+  .grade.gAE     { background: var(--avis-bg); color: var(--avis); border-color: #d8cdf0; font-size: 10px; line-height: 1.15; padding: 5px 2px; }
+  .accord { font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+
+  mark { background: #fde9a8; color: inherit; padding: 0 1px; border-radius: 2px; }
+
+  .empty { text-align: center; color: var(--muted); padding: 40px 20px; font-size: 14px; }
+
+  /* ---------- Legend ---------- */
+  .legend { background: var(--ink); color: #cdd9de; border-radius: var(--radius); padding: 18px 18px 14px; margin-top: 8px; }
+  .legend h4 { margin: 0 0 12px; color: #fff; font-size: 13px; font-family: "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; }
+  .legend-row { display: flex; gap: 11px; align-items: center; padding: 6px 0; font-size: 13px; }
+  .legend-row .grade { width: 48px; flex: none; }
+
+  footer { background: var(--ink); color: #8ea3ab; font-size: 12.5px; padding: 26px 20px 40px; }
+  footer .wrap { display: grid; gap: 6px; }
+  footer strong { color: #c9d7dc; }
+  footer a { color: #7fcbdc; }
+
+  :focus-visible { outline: 2px solid var(--petrol-2); outline-offset: 2px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Recommandations Formalisées d'Experts · GIHP · 2024</p>
+    <h1>Thromboprophylaxie veineuse péri-opératoire</h1>
+    <p class="org"><strong>Groupe d'Intérêt en Hémostase Péri-opératoire</strong> — en collaboration avec SFAR, SFTH, SFMV</p>
+    <p class="ver mono">Version 16.5.2024 — actualisation des RFE SFAR 2011</p>
+  </div>
+</header>
+
+<div class="disclaimer" id="disclaimer">
+  <div class="wrap">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a5a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <p><strong>Aide à la décision, non prescriptive.</strong> Cet outil reformule les recommandations du GIHP 2024 à des fins de consultation rapide. Il ne remplace ni le texte officiel, ni le jugement clinique, ni la balance bénéfice/risque propre à chaque patient. Vérifiez toujours les indications, posologies et AMM.</p>
+    <button type="button" id="dismiss">Masquer</button>
+  </div>
+</div>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9aa8ae" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="search" type="search" placeholder="Rechercher : PTH, HBPM, obésité, délai, filtre cave…" aria-label="Rechercher une recommandation" autocomplete="off" />
+      <button class="clear" id="clear" aria-label="Effacer la recherche">×</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+
+    <details class="evaluator" id="evaluator">
+      <summary>
+        <span class="tag mono">Évaluer</span>
+        Facteurs de risque liés au patient
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="eval-body">
+        <p style="font-size:13px;color:var(--muted);margin:12px 0 0">Après une chirurgie à <strong>faible risque</strong>, cochez les facteurs présents pour estimer l'indication d'une thromboprophylaxie.</p>
+        <div class="eval-grid">
+          <div class="eval-col">
+            <h4><span class="dot maj"></span>Facteurs majeurs</h4>
+            <div id="majeurs"></div>
+          </div>
+          <div class="eval-col">
+            <h4><span class="dot min"></span>Facteurs mineurs</h4>
+            <div id="mineurs"></div>
+          </div>
+        </div>
+        <div class="verdict" id="verdict">
+          <strong>Aucun facteur coché</strong>
+          Sélectionnez les facteurs présents chez le patient.
+        </div>
+      </div>
+    </details>
+
+    <div id="content"></div>
+
+    <section class="legend" aria-label="Légende des grades">
+      <h4>Lire les grades</h4>
+      <div class="legend-row"><span class="grade g1plus mono">1+</span> Il est recommandé de faire <span class="accord" style="margin-left:auto">force forte</span></div>
+      <div class="legend-row"><span class="grade g1minus mono">1−</span> Il n'est pas recommandé de faire <span class="accord" style="margin-left:auto">force forte</span></div>
+      <div class="legend-row"><span class="grade g2plus mono">2+</span> Il est proposé de faire <span class="accord" style="margin-left:auto">optionnel</span></div>
+      <div class="legend-row"><span class="grade g2minus mono">2−</span> Il est proposé de ne pas faire <span class="accord" style="margin-left:auto">optionnel</span></div>
+      <div class="legend-row"><span class="grade gAE mono">Avis exp.</span> Avis d'experts (faible niveau de preuve)</div>
+      <p style="font-size:11.5px;color:#7a8d94;margin:12px 0 0">La <strong style="color:#cdd9de">teinte</strong> indique la direction (vert = pour, rouge = contre) ; le <strong style="color:#cdd9de">remplissage plein</strong> indique une recommandation forte (grade 1), la teinte claire un grade optionnel (grade 2). Tous les accords présentés sont « forts ».</p>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Source.</strong> Recommandations Formalisées d'Experts du Groupe d'Intérêt en Hémostase Péri-opératoire (GIHP), 2024 — « Prévention de la maladie thromboembolique veineuse péri-opératoire ». En collaboration avec la SFAR, la SFTH et la SFMV ; endossée par la SFCD, la SFPT et le réseau INNOVTE.</p>
+    <p><strong>Avertissement.</strong> Outil pédagogique non officiel. Les droits sur le contenu des recommandations appartiennent à leurs auteurs et sociétés savantes. Reportez-vous au texte intégral pour l'argumentaire, les références et les figures.</p>
+    <p style="margin-top:8px;color:#637880">AOD : anticoagulant oral direct · HBPM : héparine de bas poids moléculaire · HNF : héparine non fractionnée · CPI : compression pneumatique intermittente · ETEV : événement thromboembolique veineux · RAAC : réhabilitation accélérée après chirurgie · DFG : débit de filtration glomérulaire.</p>
+  </div>
+</footer>
+
+<script src="data/recommandations.js"></script>
+<script>
+(function () {
+  "use strict";
+  var DATA = window.RFE;
+  if (!DATA) { document.getElementById("content").innerHTML = '<p class="empty">Données introuvables : vérifiez que <code>data/recommandations.js</code> est bien présent.</p>'; return; }
+
+  var gradeClass = { "1+": "g1plus", "1-": "g1minus", "2+": "g2plus", "2-": "g2minus", "AE": "gAE" };
+  var gradeText  = { "1+": "1+", "1-": "1−", "2+": "2+", "2-": "2−", "AE": "Avis exp." };
+
+  var state = { theme: "all", query: "" };
+
+  /* ---- Chips ---- */
+  var chips = document.getElementById("chips");
+  function buildChips() {
+    var html = '<button class="chip" data-theme="all" aria-pressed="true">Tout</button>';
+    DATA.themes.forEach(function (t) {
+      html += '<button class="chip" data-theme="' + t.id + '" aria-pressed="false">' + t.titre + '</button>';
+    });
+    chips.innerHTML = html;
+    chips.querySelectorAll(".chip").forEach(function (c) {
+      c.addEventListener("click", function () {
+        state.theme = c.getAttribute("data-theme");
+        chips.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
+        render();
+      });
+    });
+  }
+
+  /* ---- Evaluator ---- */
+  function buildEvaluator() {
+    var maj = document.getElementById("majeurs");
+    var min = document.getElementById("mineurs");
+    maj.innerHTML = DATA.facteurs.majeurs.map(function (f, i) {
+      return '<label class="fr"><input type="checkbox" data-w="2" id="maj' + i + '"><span>' + f + '</span></label>';
+    }).join("");
+    min.innerHTML = DATA.facteurs.mineurs.map(function (f, i) {
+      return '<label class="fr"><input type="checkbox" data-w="1" id="min' + i + '"><span>' + f + '</span></label>';
+    }).join("");
+    document.querySelectorAll(".eval-col input").forEach(function (cb) {
+      cb.addEventListener("change", updateVerdict);
+    });
+  }
+  function updateVerdict() {
+    var majN = 0, minN = 0;
+    document.querySelectorAll('.eval-col input:checked').forEach(function (cb) {
+      if (cb.getAttribute("data-w") === "2") majN++; else minN++;
+    });
+    var v = document.getElementById("verdict");
+    var indication = majN >= 1 || minN >= 2;
+    if (majN === 0 && minN === 0) {
+      v.className = "verdict";
+      v.innerHTML = "<strong>Aucun facteur coché</strong>Sélectionnez les facteurs présents chez le patient.";
+      return;
+    }
+    var tally = '<span class="count">' + majN + ' majeur' + (majN > 1 ? "s" : "") + ' · ' + minN + ' mineur' + (minN > 1 ? "s" : "") + "</span>";
+    if (indication) {
+      v.className = "verdict alert";
+      v.innerHTML = "<strong>Thromboprophylaxie à discuter (après chirurgie à faible risque)</strong>" +
+        "Présence d'un facteur majeur ou de plusieurs mineurs " + tally +
+        ". Une thromboprophylaxie par anticoagulants pendant au moins 7 jours est proposée (grade 2+).";
+    } else {
+      v.className = "verdict calm";
+      v.innerHTML = "<strong>Un seul facteur mineur</strong>" +
+        tally + ". Le seuil (1 majeur ou ≥ 2 mineurs) n'est pas atteint ; réévaluez selon le contexte chirurgical et le parcours de soin.";
+    }
+  }
+
+  /* ---- Render content ---- */
+  function highlight(text, q) {
+    if (!q) return text;
+    try {
+      var re = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig");
+      return text.replace(re, "<mark>$1</mark>");
+    } catch (e) { return text; }
+  }
+  function matches(section, theme, q) {
+    if (!q) return true;
+    var hay = (theme.titre + " " + section.titre + " " + section.question + " " +
+      section.recos.map(function (r) { return r.t; }).join(" ")).toLowerCase();
+    return hay.indexOf(q.toLowerCase()) !== -1;
+  }
+
+  function render() {
+    var q = state.query.trim();
+    var out = "";
+    var anyShown = false;
+    var n = 0;
+
+    DATA.themes.forEach(function (theme) {
+      if (state.theme !== "all" && state.theme !== theme.id) return;
+      n++;
+      var sectionsHtml = "";
+      var shownInTheme = 0;
+
+      theme.sections.forEach(function (section) {
+        if (!matches(section, theme, q)) return;
+        shownInTheme++;
+        var recos = section.recos.map(function (r) {
+          var gc = gradeClass[r.g] || "gAE";
+          var gt = gradeText[r.g] || r.g;
+          return '<div class="reco">' +
+            '<div class="text">' + highlight(r.t, q) + '</div>' +
+            '<div class="badges">' +
+              '<span class="grade ' + gc + ' mono">' + gt + '</span>' +
+              '<span class="accord">' + r.a + '</span>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+        sectionsHtml += '<div class="section">' +
+          '<div class="section-head">' +
+            '<h3>' + highlight(section.titre, q) + '</h3>' +
+            '<p class="q">' + highlight(section.question, q) + '</p>' +
+          '</div>' + recos +
+        '</div>';
+      });
+
+      if (shownInTheme === 0) return;
+      anyShown = true;
+      out += '<section class="theme" id="theme-' + theme.id + '">' +
+        '<div class="theme-head"><span class="n mono">' + String(n).padStart(2, "0") + '</span><h2>' + theme.titre + '</h2></div>' +
+        '<p class="theme-sub">' + theme.sous + '</p>' +
+        sectionsHtml +
+      '</section>';
+    });
+
+    var content = document.getElementById("content");
+    if (!anyShown) {
+      content.innerHTML = '<p class="empty">Aucune recommandation ne correspond à « ' + (q || "") + ' ».<br>Essayez un autre terme ou réinitialisez les filtres.</p>';
+    } else {
+      content.innerHTML = out;
+    }
+  }
+
+  /* ---- Search wiring ---- */
+  var search = document.getElementById("search");
+  var clear = document.getElementById("clear");
+  search.addEventListener("input", function () {
+    state.query = search.value;
+    clear.style.display = search.value ? "block" : "none";
+    render();
+  });
+  clear.addEventListener("click", function () {
+    search.value = ""; state.query = ""; clear.style.display = "none"; render(); search.focus();
+  });
+
+  /* ---- Disclaimer dismiss ---- */
+  document.getElementById("dismiss").addEventListener("click", function () {
+    document.getElementById("disclaimer").style.display = "none";
+  });
+
+  buildChips();
+  buildEvaluator();
+  render();
+})();
+</script>
+</body>
+</html>
